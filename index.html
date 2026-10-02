@@ -3,14 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-  <title>Dhamma Suriya · Cocina & pedidos</title>
+  <title>Dhamma Suriya · Cocina y pedidos</title>
   <meta name="description" content="Sistema de pedidos, inventario y recetario para la cocina de Dhamma Suriya" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#131C17">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dhamma Suriya">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; background: #EDE6D3; }
+    body { margin: 0; background: #131C17; font-family: 'Work Sans', -apple-system, sans-serif; }
+    #estado-carga { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      color: #F6F1E4; font-size: 15px; text-align: center; padding: 24px; }
+    #estado-error { display: none; }
   </style>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div id="estado-carga">Cargando Dhamma Suriya…</div>
+    <div id="estado-error">
+      <div id="estado-carga" style="flex-direction: column; gap: 12px;">
+        <div>⚠ No se pudo cargar la app.</div>
+        <div style="font-size: 13px; opacity: .75;">Prueba recargar la página (o mantener presionado el botón de recargar y elegir "Recargar sin caché").</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('error', function () {
+      var carga = document.getElementById('estado-carga');
+      var error = document.getElementById('estado-error');
+      if (carga) carga.style.display = 'none';
+      if (error) error.style.display = 'block';
+    });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
